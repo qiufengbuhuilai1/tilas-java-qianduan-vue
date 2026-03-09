@@ -1,4 +1,39 @@
 <script setup>
+import {ref,onMounted} from 'vue';
+import { ElMessage ,ElMessageBox} from 'element-plus';
+import {useRouter} from 'vue-router';
+
+//当前登录用户信息
+const loginName = ref('');
+const router = useRouter();
+
+onMounted(()=>{
+  //获取当前登录用户信息
+  const user=JSON.parse(localStorage.getItem('user'));
+  if(user && user.name){
+    loginName.value=user.name;
+  }
+})
+
+
+//退出登录
+const logout = () => {
+
+  ElMessageBox.confirm('确认退出登录吗？','提示',
+  {    confirmButtonText: '确认',   cancelButtonText: '取消',type: 'warning',}
+  ).then(async() => {
+      ElMessage.success('退出登录成功');
+      //清除当前登录用户信息
+      localStorage.removeItem('user');
+      //跳转到登录页面
+      // window.location.href='/login';
+
+      router.push('/login'); 
+  }).catch(() => {
+      ElMessage.info("退出登录操作已取消");
+  })
+}
+
 
 </script>
 
@@ -12,8 +47,8 @@
           <a href="">
             <el-icon><EditPen /></el-icon> 修改密码 &nbsp;&nbsp;&nbsp; |  &nbsp;&nbsp;&nbsp;
           </a>
-          <a href="">
-            <el-icon><SwitchButton /></el-icon> 退出登录
+          <a href="javascript:void(0)" @click.prevent="logout">
+            <el-icon><SwitchButton /></el-icon> 退出登录【{{loginName}}】
           </a>
         </span>
       </el-header>

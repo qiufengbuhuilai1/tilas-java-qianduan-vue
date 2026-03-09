@@ -4,6 +4,8 @@ import {queryPageApi,AddApi,queryInfoApi,updateApi,deleteApi} from '@/api/emp';
 import {queryAllApi as queryAllDeptApi  } from '@/api/dept';
 import { ElMessage ,ElMessageBox} from 'element-plus';
 
+//token
+const token =ref('');
 
 //元数据
 //职位列表数据
@@ -34,8 +36,18 @@ onMounted(()=>{
 
   // 获取部门列表数据
   queryAllDept();
+
+  //
+  getToken();
 })
 
+//获取token
+const getToken = () => {
+  const user=JSON.parse(localStorage.getItem('user'));
+  if(user && user.token){
+    token.value=user.token;
+  }
+}
 
 //获取部门列表
 const queryAllDept = async () => {
@@ -272,6 +284,7 @@ const deleteByIds = async ()=>{
   })
 }
 
+
 </script>
 
 <template>
@@ -441,6 +454,7 @@ const deleteByIds = async ()=>{
               <el-upload
                 class="avatar-uploader"
                 action="/api/upload"
+                :headers="{'token': token}"
                 :show-file-list="false"
                 :on-success="handleAvatarSuccess"
                 :before-upload="beforeAvatarUpload"
