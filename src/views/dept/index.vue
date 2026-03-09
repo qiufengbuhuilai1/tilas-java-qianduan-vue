@@ -54,6 +54,7 @@ const addDept = () => {
   formTitle.value='新增部门';
   dept.value={name:''};
 
+  //重置表单的校验规则--清除之前的校验状态
   if (deptFormRef.value){
     deptFormRef.value.resetFields();
   }
@@ -102,9 +103,6 @@ const delById = async (id) => {
   }).catch(() => {
       ElMessage.info("删除操作已取消");
   })
-
-
-  
 }
 
 
